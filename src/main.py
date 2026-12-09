@@ -1,4 +1,7 @@
 
+import json
+from pathlib import Path
+
 from analytics import (
     align_series,
     calculate_period_return,
@@ -6,104 +9,129 @@ from analytics import (
     calculate_base_100,
 )
 
-from providers.yahoo_provider import fetch_yahoo_prices
-from providers.symbols import get_yahoo_symbol
+from providers.bloomberg_provider import (
+    fetch_bloomberg_prices,
+    provider_label,
+)
 
 
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
 
-PERIOD = "1mo"
-INTERVAL = "1d"
+INSTRUMENTS_PATH = Path("data/sample/instruments.json")
 
 
-def main():
-    # Market configuration
-    instrument = {
-        "ticker": "AAPL",
-        "name": "Apple Inc.",
-    }
+def load_instruments():
+    with open(INSTRUMENTS_PATH, encoding="utf-8") as file:
+        return json.load(file)
 
-    benchmark = {
-        "ticker": "SP500",
-        "name": "S&P 500",
-    }
 
-    # Retrieve Yahoo Finance data
-    instrument_prices = fetch_yahoo_prices(
-        ticker=get_yahoo_symbol(instrument["ticker"]),
-        period=PERIOD,
-        interval=INTERVAL,
+def build_market_snapshot():
+    # Load market configuration
+    instruments = load_instruments()
+    instrument = instruments["instrument"]
+    benchmark = instruments["benchmark"]
+
+    # Retrieve Bloomberg data
+    instrument_prices = fetch_bloomberg_prices(
+        instrument["ticker"]
     )
 
-    benchmark_prices = fetch_yahoo_prices(
-        ticker=get_yahoo_symbol(benchmark["ticker"]),
-        period=PERIOD,
-        interval=INTERVAL,
+    benchmark_prices = fetch_bloomberg_prices(
+        benchmark["ticker"]
     )
 
     if not instrument_prices or not benchmark_prices:
-        raise ValueError("Yahoo Finance returned no market data.")
+        raise ValueError("No market data returned.")
 
-    # Restore canonical tickers
-    for row in instrument_prices:
-        row["ticker"] = instrument["ticker"]
-
-    for row in benchmark_prices:
-        row["ticker"] = benchmark["ticker"]
-
-    # Align both series using TD07 analytics
+    # Align both series
     aligned_instrument, aligned_benchmark = align_series(
         instrument_prices,
         benchmark_prices,
     )
 
     if not aligned_instrument or not aligned_benchmark:
-        raise ValueError("No common dates found between AAPL and SP500.")
+        raise ValueError("No common dates found.")
 
-    # Calculate returns
-    instrument_return = calculate_period_return(aligned_instrument)
-    benchmark_return = calculate_period_return(aligned_benchmark)
-
-    relative_performance = calculate_relative_performance(
-        instrument_return,
-        benchmark_return,
+    # Calculate period returns
+    instrument_return = calculate_period_return(
+        aligned_instrument
     )
 
-    # Calculate Base 100
-    instrument_base = calculate_base_100(aligned_instrument)
-    benchmark_base = calculate_base_100(aligned_benchmark)
+    benchmark_return = calculate_period_return(
+        aligned_benchmark
+    )
 
-    # Display results
+    # Build the shared market snapshot
+    return {
+        "provider": provider_label(),
+        "lookback": LOOKBACK_LABEL,
+        "interval": INTERVAL_LABEL,
+        "instrument": {
+            "ticker": instrument["ticker"],
+            "name": instrument["name"],
+        },
+        "benchmark": {
+            "ticker": benchmark["ticker"],
+            "name": benchmark["name"],
+        },
+        "instrument_return": instrument_return,
+        "benchmark_return": benchmark_return,
+        "relative_performance": calculate_relative_performance(
+            instrument_return,
+            benchmark_return,
+        ),
+        "instrument_base_100": calculate_base_100(
+            aligned_instrument
+        ),
+        "benchmark_base_100": calculate_base_100(
+            aligned_benchmark
+        ),
+    }
+
+
+def main():
+    snapshot = build_market_snapshot()
+
+    instrument = snapshot["instrument"]
+    benchmark = snapshot["benchmark"]
+
     print("=== MarketPulse ===")
     print()
-    print("Provider: Yahoo Finance via yfinance")
+    print("Provider")
+    print(snapshot["provider"])
     print()
+
     print("Market configuration")
     print(f"Instrument : {instrument['ticker']} - {instrument['name']}")
     print(f"Benchmark  : {benchmark['name']}")
-    print(f"Period     : {LOOKBACK_LABEL}")
-    print(f"Interval   : {INTERVAL_LABEL}")
+    print(f"Period     : {snapshot['lookback']}")
+    print(f"Interval   : {snapshot['interval']}")
     print()
 
     print("Market returns")
-    print(f"Instrument return : {instrument_return:.2f}%")
-    print(f"Benchmark return  : {benchmark_return:.2f}%")
+    print(f"Instrument return : {snapshot['instrument_return']:+.2f}%")
+    print(f"Benchmark return  : {snapshot['benchmark_return']:+.2f}%")
     print()
 
     print("Relative performance")
     print(
         f"{instrument['ticker']} vs {benchmark['ticker']} : "
-        f"{relative_performance:+.2f} percentage points"
+        f"{snapshot['relative_performance']:+.2f} percentage points"
     )
-    print()
 
+    print()
     print("Base 100")
+
+    instrument_base = snapshot["instrument_base_100"]
+    benchmark_base = snapshot["benchmark_base_100"]
+
     print(
         f"{instrument['ticker']} : "
         f"{instrument_base[0]['value']:.2f} -> "
         f"{instrument_base[-1]['value']:.2f}"
     )
+
     print(
         f"{benchmark['ticker']} : "
         f"{benchmark_base[0]['value']:.2f} -> "
@@ -112,8 +140,8 @@ def main():
 
     print()
     print("Observations")
-    print(f"{instrument['ticker']}: {len(aligned_instrument)}")
-    print(f"{benchmark['ticker']}: {len(aligned_benchmark)}")
+    print(f"{instrument['ticker']}: {len(instrument_base)}")
+    print(f"{benchmark['ticker']}: {len(benchmark_base)}")
 
 
 if __name__ == "__main__":
