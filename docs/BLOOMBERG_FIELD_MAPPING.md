@@ -66,6 +66,28 @@ payload
 `close_value` and `volume_value` are **teaching wrapper keys**.
 They are **not** Bloomberg LIVE field mnemonics and must not be presented as such.
 
+### AAPL normalization example
+
+The approved sample was inspected for `AAPL US Equity`, corresponding to the canonical ticker `AAPL`.
+
+Example of an observation on 2026-09-03:
+
+| Source field | Canonical field | Observed value |
+|---|---|---|
+| `observation_date` | `date` | 2026-09-03 |
+| `canonical_ticker` | `ticker` | AAPL |
+| `open_value` | `open` | 249.6 |
+| `high_value` | `high` | 251.3 |
+| `low_value` | `low` | 248.4 |
+| `close_value` | `close` | 249.8 |
+| `volume_value` | `volume` | 41000000 |
+
+During normalization, OHLC prices must be converted to floats and volume to an integer. The date remains a string in YYYY-MM-DD format.
+
+Source: `data/sample/bloomberg_reference_sample.json`.
+
+This example uses APPROVED_SAMPLE data and does not demonstrate live Bloomberg connectivity.
+
 ## TD10 handoff
 
 - Access mode: APPROVED_SAMPLE
