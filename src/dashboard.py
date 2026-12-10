@@ -1,4 +1,6 @@
-from dash import Dash, html
+
+from dash import Dash, dcc, html
+import plotly.graph_objects as go
 
 from main import build_market_snapshot
 
@@ -36,11 +38,35 @@ performance = html.Div([
     indicator("Relative Performance", f"{relative_performance:+.2f} pts"),
 ])
 
+# Base 100 chart
+instrument_base_100 = snapshot["instrument_base_100"]
+benchmark_base_100 = snapshot["benchmark_base_100"]
+
+figure = go.Figure()
+
+for series, meta in (
+    (instrument_base_100, instrument),
+    (benchmark_base_100, benchmark),
+):
+    figure.add_trace(go.Scatter(
+        x=[row["date"] for row in series],
+        y=[row["value"] for row in series],
+        mode="lines",
+        name=meta["ticker"],
+    ))
+
+figure.update_layout(
+    title="Instrument vs Benchmark - Base 100",
+    xaxis_title="Date",
+    yaxis_title="Base 100",
+)
+
 app.layout = html.Div([
     html.H1("MarketPulse"),
     html.P("Instrument vs Benchmark market comparison"),
     context,
     performance,
+    dcc.Graph(figure=figure),
 ])
 
 if __name__ == "__main__":
