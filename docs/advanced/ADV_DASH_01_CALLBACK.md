@@ -79,6 +79,7 @@ Example:
 ```python
 from dash import Input, Output
 
+
 @app.callback(
     Output("metric-output", "children"),
     Input("metric-view", "value"),

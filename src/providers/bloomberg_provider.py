@@ -8,9 +8,7 @@ BLOOMBERG_IDENTIFIERS = {
     "SP500": "SPX Index",
 }
 
-REFERENCE_SAMPLE = Path(
-    "data/sample/bloomberg_reference_sample.json"
-)
+REFERENCE_SAMPLE = Path("data/sample/bloomberg_reference_sample.json")
 
 
 def load_bloomberg_reference_sample(path=REFERENCE_SAMPLE):

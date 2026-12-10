@@ -169,12 +169,12 @@ All provider adapters (`csv`, `yfinance`, `bloomberg`) must normalize raw feeds 
 ```python
 {
     "date": "YYYY-MM-DD",  # str (ISO-8601 calendar date)
-    "ticker": "AAPL",      # str (Canonical application ticker)
-    "open": 249.20,        # float (Opening price)
-    "high": 251.50,        # float (Session high)
-    "low": 248.00,         # float (Session low)
-    "close": 250.00,       # float (Official closing price)
-    "volume": 38000000     # int (Traded volume or 0 for indices)
+    "ticker": "AAPL",  # str (Canonical application ticker)
+    "open": 249.20,  # float (Opening price)
+    "high": 251.50,  # float (Session high)
+    "low": 248.00,  # float (Session low)
+    "close": 250.00,  # float (Official closing price)
+    "volume": 38000000,  # int (Traded volume or 0 for indices)
 }
 ```
 
@@ -301,9 +301,11 @@ import json
 PROJECT_ROOT = Path.cwd() if (Path.cwd() / "data").exists() else Path.cwd().parent
 DATA_DIR = PROJECT_ROOT / "data" / "sample"
 
+
 def load_metadata():
     with open(DATA_DIR / "instruments.json", mode="r", encoding="utf-8") as file:
         return json.load(file)
+
 
 def load_prices():
     with open(DATA_DIR / "prices.csv", mode="r", encoding="utf-8") as file:
