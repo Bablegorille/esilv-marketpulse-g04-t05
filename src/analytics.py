@@ -41,6 +41,9 @@ def calculate_base_100(prices):
 
 
 def calculate_max_drawdown(prices):
+    if not prices:
+        return 0.0
+
     peak = prices[0]["close"]
     max_drawdown = 0.0
 
