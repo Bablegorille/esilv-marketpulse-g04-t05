@@ -12,3 +12,7 @@ def test_calculate_max_drawdown():
     ]
 
     assert calculate_max_drawdown(prices) == pytest.approx(25.0)
+
+
+def test_calculate_max_drawdown_empty():
+    assert calculate_max_drawdown([]) == 0.0
