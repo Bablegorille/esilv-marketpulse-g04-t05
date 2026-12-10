@@ -404,6 +404,62 @@ release validation only
 ```
 
 Target structure:
+## Project overview
+
+MarketPulse is a Python application that compares
+the performance of Apple (AAPL) with the S&P 500
+benchmark (SP500).
+
+## Market configuration
+
+- Instrument: AAPL - Apple Inc.
+- Benchmark: S&P 500
+- Lookback: 1 month
+- Interval: Daily
+
+## Data provider
+
+Bloomberg stage - APPROVED_SAMPLE
+
+The application uses instructor-approved teaching
+data. Live Bloomberg connectivity is not demonstrated.
+
+## Installation
+
+Install the required dependencies:
+
+    python -m pip install -r requirements.txt
+
+## Run the application
+
+Terminal version:
+
+    python src/main.py
+
+Dashboard version:
+
+    python src/dashboard.py
+
+Open http://127.0.0.1:8050/ in your browser.
+
+## Architecture
+
+- src/providers/: Market data acquisition
+- src/analytics.py: Financial calculations
+- src/main.py: Shared market snapshot and terminal output
+- src/dashboard.py: Dash visualization
+
+## Environment constraints
+
+Python 3 and the dependencies listed in
+requirements.txt are required.
+
+No live Bloomberg connection is required in
+APPROVED_SAMPLE mode.
+
+## Evidence
+
+Checkpoint evidence is stored in the evidence/ directory.
 
 [Target repository structure](docs/05_TARGET_REPOSITORY_STRUCTURE.md)
 
