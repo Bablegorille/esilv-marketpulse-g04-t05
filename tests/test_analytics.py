@@ -22,7 +22,7 @@ def test_align_series():
 
 def test_period_return():
     prices = [{"close": 100}, {"close": 110}]
-    assert calculate_period_return(prices) == pytest.approx(99.0)
+    assert calculate_period_return(prices) == pytest.approx(10.0)
 
 
 def test_base_100_single_observation():
