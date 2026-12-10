@@ -1,19 +1,16 @@
-
 import json
 from pathlib import Path
 
 from analytics import (
     align_series,
+    calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
-    calculate_base_100,
 )
-
 from providers.bloomberg_provider import (
     fetch_bloomberg_prices,
     provider_label,
 )
-
 
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
@@ -33,13 +30,9 @@ def build_market_snapshot():
     benchmark = instruments["benchmark"]
 
     # Retrieve Bloomberg data
-    instrument_prices = fetch_bloomberg_prices(
-        instrument["ticker"]
-    )
+    instrument_prices = fetch_bloomberg_prices(instrument["ticker"])
 
-    benchmark_prices = fetch_bloomberg_prices(
-        benchmark["ticker"]
-    )
+    benchmark_prices = fetch_bloomberg_prices(benchmark["ticker"])
 
     if not instrument_prices or not benchmark_prices:
         raise ValueError("No market data returned.")
@@ -54,13 +47,9 @@ def build_market_snapshot():
         raise ValueError("No common dates found.")
 
     # Calculate period returns
-    instrument_return = calculate_period_return(
-        aligned_instrument
-    )
+    instrument_return = calculate_period_return(aligned_instrument)
 
-    benchmark_return = calculate_period_return(
-        aligned_benchmark
-    )
+    benchmark_return = calculate_period_return(aligned_benchmark)
 
     # Build the shared market snapshot
     return {
@@ -81,12 +70,8 @@ def build_market_snapshot():
             instrument_return,
             benchmark_return,
         ),
-        "instrument_base_100": calculate_base_100(
-            aligned_instrument
-        ),
-        "benchmark_base_100": calculate_base_100(
-            aligned_benchmark
-        ),
+        "instrument_base_100": calculate_base_100(aligned_instrument),
+        "benchmark_base_100": calculate_base_100(aligned_benchmark),
     }
 
 

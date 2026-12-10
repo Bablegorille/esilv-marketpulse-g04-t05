@@ -11,15 +11,16 @@ def fetch_yahoo_prices(ticker, period="1mo", interval="1d"):
 
     rows = []
     for index, row in data.iterrows():
-        rows.append({
-            "date": index.strftime("%Y-%m-%d"),
-            "ticker": ticker,
-            "open": float(row["Open"]),
-            "high": float(row["High"]),
-            "low": float(row["Low"]),
-            "close": float(row["Close"]),
-            "volume": int(row["Volume"]),
-        })
+        rows.append(
+            {
+                "date": index.strftime("%Y-%m-%d"),
+                "ticker": ticker,
+                "open": float(row["Open"]),
+                "high": float(row["High"]),
+                "low": float(row["Low"]),
+                "close": float(row["Close"]),
+                "volume": int(row["Volume"]),
+            }
+        )
 
     return rows
-

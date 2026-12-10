@@ -3,3 +3,8 @@
 yfinance
 dash
 plotly
+pytest
+ruff
+
+pytest
+ruff
