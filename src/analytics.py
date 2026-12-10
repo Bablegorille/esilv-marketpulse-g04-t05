@@ -38,3 +38,9 @@ def calculate_base_100(prices):
         )
 
     return result
+
+
+def calculate_log_return(start_price, end_price):
+    import math
+
+    return math.log(end_price / start_price) * 100

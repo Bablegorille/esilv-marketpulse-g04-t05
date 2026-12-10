@@ -37,3 +37,9 @@ def test_period_return_zero_price():
 
 def test_relative_performance():
     assert calculate_relative_performance(6.48, 2.15) == pytest.approx(4.33)
+
+
+def test_log_return():
+    from analytics import calculate_log_return
+
+    assert calculate_log_return(100, 110) == pytest.approx(9.531, abs=0.001)
