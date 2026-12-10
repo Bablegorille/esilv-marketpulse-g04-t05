@@ -38,3 +38,16 @@ def calculate_base_100(prices):
         )
 
     return result
+
+
+def calculate_max_drawdown(prices):
+    peak = prices[0]["close"]
+    max_drawdown = 0.0
+
+    for row in prices:
+        close = row["close"]
+        peak = max(peak, close)
+        drawdown = (peak - close) / peak * 100
+        max_drawdown = max(max_drawdown, drawdown)
+
+    return max_drawdown
