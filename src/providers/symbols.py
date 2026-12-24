@@ -1,6 +1,9 @@
 YAHOO_SYMBOLS = {
     "AAPL": "AAPL",
     "SP500": "^GSPC",
+    "LVMH": "MC.PA",
+    "HERMES": "RMS.PA",
+    "CAC40": "^FCHI",
 }
 
 
