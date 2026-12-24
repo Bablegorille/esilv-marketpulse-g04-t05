@@ -89,7 +89,7 @@ def build_luxury_snapshot(market_data):
         "relative_performance": relative_performance,
         "luxury_spread": calculate_luxury_spread(base_100),
     }
-    }
+
 def calculate_luxury_spread(base_100):
     """Measure Hermes outperformance relative to LVMH."""
 
