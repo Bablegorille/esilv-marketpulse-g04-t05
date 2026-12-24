@@ -21,8 +21,6 @@ def fetch_luxury_prices(period="1y"):
         if not prices:
             raise ValueError(f"No market data returned for {ticker}")
 
-        market_data[ticker] = [
-            {**row, "ticker": ticker} for row in prices
-        ]
+        market_data[ticker] = [{**row, "ticker": ticker} for row in prices]
 
     return market_data
