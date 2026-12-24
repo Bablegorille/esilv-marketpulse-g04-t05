@@ -88,3 +88,17 @@ def build_luxury_snapshot(market_data):
         "daily_returns": daily_returns,
         "relative_performance": relative_performance,
     }
+def calculate_luxury_spread(base_100):
+    """Measure Hermes outperformance relative to LVMH."""
+
+    spread = []
+
+    for hermes, lvmh in zip(
+        base_100["HERMES"],
+        base_100["LVMH"],
+        strict=True,
+    ):
+        difference = hermes["value"] - lvmh["value"]
+        spread.append({"date": hermes["date"], "value": difference})
+
+    return spread
