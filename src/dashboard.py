@@ -1,4 +1,3 @@
-
 import plotly.graph_objects as go
 from dash import Dash, Input, Output, dcc, html
 
@@ -23,6 +22,7 @@ ASSETS = {
 
 app = Dash(__name__)
 app.title = "MarketPulse | Luxury Equity Duel"
+
 
 def card_style():
     return {
@@ -128,20 +128,13 @@ def make_spread_chart(snapshot):
     return figure
 
 
-
 def make_relative_chart(snapshot):
     figure = go.Figure()
 
     tickers = ["LVMH", "HERMES"]
-    values = [
-        snapshot["relative_performance"][ticker]
-        for ticker in tickers
-    ]
+    values = [snapshot["relative_performance"][ticker] for ticker in tickers]
 
-    colors = [
-        COLORS["gold"] if value >= 0 else COLORS["red"]
-        for value in values
-    ]
+    colors = [COLORS["gold"] if value >= 0 else COLORS["red"] for value in values]
 
     figure.add_trace(
         go.Bar(
@@ -173,7 +166,6 @@ def make_relative_chart(snapshot):
     return figure
 
 
-
 app.layout = html.Div(
     [
         html.Div(
@@ -197,7 +189,6 @@ app.layout = html.Div(
             ],
             style={"marginBottom": "30px"},
         ),
-
         html.Div(
             [
                 html.Label(
@@ -219,7 +210,6 @@ app.layout = html.Div(
             ],
             style={"marginBottom": "25px"},
         ),
-
         html.Div(
             id="performance-cards",
             style={
@@ -229,7 +219,6 @@ app.layout = html.Div(
                 "marginBottom": "25px",
             },
         ),
-
         dcc.Loading(
             [
                 dcc.Graph(id="base-100-chart"),
@@ -238,7 +227,6 @@ app.layout = html.Div(
             ],
             type="circle",
         ),
-
         html.Div(
             [
                 html.H2(
@@ -262,7 +250,6 @@ app.layout = html.Div(
                 "border": "1px solid #66583D",
             },
         ),
-
         html.P(
             "MarketPulse | ESILV — Projet Market Data",
             style={
@@ -293,10 +280,7 @@ def update_dashboard(period):
     try:
         snapshot = load_luxury_snapshot(period=period)
 
-        cards = [
-            make_card(ticker, snapshot["period_returns"][ticker])
-            for ticker in ASSETS
-        ]
+        cards = [make_card(ticker, snapshot["period_returns"][ticker]) for ticker in ASSETS]
 
         return (
             cards,
