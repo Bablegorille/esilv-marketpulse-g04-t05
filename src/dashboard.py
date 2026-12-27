@@ -2,6 +2,7 @@ import plotly.graph_objects as go
 from dash import Dash, Input, Output, dcc, html
 
 from luxury_market import load_luxury_snapshot
+from risk_panel import build_risk_panel
 
 COLORS = {
     "background": "#171614",
@@ -233,16 +234,7 @@ app.layout = html.Div(
                     "Risk Analysis",
                     style={"color": COLORS["gold"]},
                 ),
-                html.P(
-                    "Emplacement réservé aux indicateurs de risque : "
-                    "volatilité annualisée, Sharpe Ratio, "
-                    "Maximum Drawdown et volatilité glissante.",
-                    style={"color": COLORS["muted"]},
-                ),
-                html.P(
-                    "Module en attente d'intégration.",
-                    style={"color": COLORS["orange"]},
-                ),
+                html.Div(id="risk-content"),
             ],
             style={
                 **card_style(),
@@ -274,6 +266,7 @@ app.layout = html.Div(
     Output("base-100-chart", "figure"),
     Output("spread-chart", "figure"),
     Output("relative-chart", "figure"),
+    Output("risk-content", "children"),
     Input("period-filter", "value"),
 )
 def update_dashboard(period):
@@ -287,6 +280,7 @@ def update_dashboard(period):
             make_base_100(snapshot),
             make_spread_chart(snapshot),
             make_relative_chart(snapshot),
+            build_risk_panel(snapshot, COLORS, ASSETS, chart_layout),
         )
 
     except Exception as error:
@@ -303,7 +297,7 @@ def update_dashboard(period):
             style={"color": COLORS["red"]},
         )
 
-        return [message], empty_figure, empty_figure, empty_figure
+        return [message], empty_figure, empty_figure, empty_figure, message
 
 
 if __name__ == "__main__":
