@@ -1,5 +1,47 @@
 # ESILV MarketPulse
 
+## Luxury Equity Duel (G04, T05)
+
+Compare LVMH (MC.PA) and Hermès (RMS.PA) with the CAC 40 (^FCHI).
+Run these commands from the repository root with Python 3.12 in a virtual environment.
+
+```bash
+python -m pip install -r requirements.txt
+python src/dashboard.py
+```
+
+Open the local URL printed by Dash. The dashboard starts with one year of daily
+prices. Select 3 months, 6 months or 2 years to change the analysis period.
+For a terminal summary, run `python src/luxury_market.py`. Both commands need
+internet access to retrieve Yahoo Finance data.
+
+The comparison uses unadjusted closing prices on dates shared by all three
+instruments. It excludes dividends. Each series starts at 100. A positive
+Luxury Spread means Hermès has outperformed LVMH since the first common date.
+The spread is measured in index points.
+
+Volatility uses the sample standard deviation of daily returns and 252 trading
+days per year. The Sharpe ratio assumes a zero risk-free rate. Drawdown shows
+the loss from the running peak as a positive percentage. The first 30-return
+volatility estimate requires 31 common closing prices.
+
+### Check the project
+
+```bash
+python -m pytest -q
+ruff check .
+ruff format --check .
+```
+
+The integration tests in `tests/test_luxury_pipeline.py` replace Yahoo Finance
+with fixed prices so that the results are reproducible offline.
+
+For a visual check, change the period and confirm that the performance cards,
+base 100 chart and risk panel update together. The spread should start at zero.
+Compare the highest drawdown on each curve with its maximum drawdown card.
+
+## Original course material
+
 <p align="center">
   <img
     src="https://www.itii-pdl.com/wp-content/uploads/2024/11/logo_esilv_couleur.jpg?ver=1733410620"
