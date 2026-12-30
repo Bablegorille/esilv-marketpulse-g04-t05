@@ -1,0 +1,58 @@
+# MarketPulse Team
+
+Copy this file to `TEAM.md` in your team repository and complete it before starting collaborative work.
+
+## Course
+
+- Module: MESIFI472326 - Python, Git, Linux
+- TD Group: G04
+- MarketPulse Team: T05
+
+## Members
+
+| Full name | GitHub username |
+|---|---|
+| Baptiste Hetier | @bablegorille |
+| Pablo Josse | @pablo667PGM |
+| Alice Nassiri | @alicenassiri |
+| Carla Cohen | @carla0205esilv |
+Add a fourth row only if your team has four members.
+
+## Repository
+
+- Team repository: `esilv-marketpulse-g04-t05`
+- Upstream repository: `FarelWT/esilv-marketpulse-g04-txx`
+
+## Market choice
+
+Final team market choice:
+
+- Instrument 1: LVMH (MC.PA)
+- Instrument 2: Hermès (RMS.PA)
+- Benchmark: CAC 40 (^FCHI)
+
+## Working agreement
+
+Our team agrees to follow these rules:
+
+- each student uses their own GitHub account;
+- each student produces identifiable commits;
+- feature work is performed on branches;
+- Pull Requests are used before merge once introduced in the labs;
+- another team member reviews Pull Requests once code review is introduced;
+- no student shares GitHub credentials;
+- no secrets are committed to the repository;
+- each student keeps their checkpoint evidence under their own GitHub username.
+
+## Privacy
+
+Do not add:
+
+- personal email addresses;
+- student identification numbers;
+- phone numbers;
+- home addresses;
+- passwords;
+- access tokens;
+- private keys;
+- cloud billing information.
